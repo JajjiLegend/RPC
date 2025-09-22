@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RPC — Rana Photo City | Print It Right, Copy it Bright</title>
+    <meta
+      name="description"
+      content="RPC — Rana Photo City: photography, printing, copying and more. Print it right, copy it bright."
+    />
+    <link rel="icon" href="images/Logo.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --muted: #9aa4b2;
+        --accent: #0ea5a4;
+        --accent-2: #06b6d4;
+        --glass: rgba(255, 255, 255, 0.04);
+        --radius: 14px;
+        --max-width: 1200px;
+        --ff-system: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: var(--ff-system);
+        background: linear-gradient(180deg, #071021 0%, #071427 50%), var(--bg);
+        color: #e6eef6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+      }
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+      /* NAV */
+      header {
+        backdrop-filter: blur(6px);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 8, 12, 0.55),
+          rgba(6, 8, 12, 0.25)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        display: block;
+      }
+      .brand h1 {
+        font-size: 1.05rem;
+        margin: 0;
+        letter-spacing: 0.4px;
+      }
+      .slogan {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      nav {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-links {
+        display: none;
+        gap: 1rem;
+      }
+      .btn {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border: none;
+        padding: 0.5rem 0.85rem;
+        border-radius: 10px;
+        color: #02121a;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 22px rgba(6, 182, 212, 0.08);
+      }
+      .link {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 0.5rem;
+      }
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+        padding: 0.4rem;
+      }
+      .hamburger span {
+        width: 22px;
+        height: 2px;
+        background: var(--muted);
+        display: block;
+        border-radius: 2px;
+      }
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        align-items: center;
+        padding: 2.25rem 0;
+      }
+      .hero-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero-left h2 {
+        font-size: 1.75rem;
+        margin: 0 0 0.45rem;
+      }
+      .hero-left p {
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      .cta-row {
+        display: flex;
+        gap: 0.75rem;
+      }
+      .secondary {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 0.45rem 0.7rem;
+        border-radius: 10px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .mockup {
+        min-height: 220px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex: 1;
+        background: linear-gradient(
+          180deg,
+          rgba(8, 12, 17, 0.7),
+          rgba(6, 8, 12, 0.7)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        background-image: url("images/hero-sample.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+      /* SECTIONS */
+      section {
+        padding: 2rem 0;
+      }
+      h3 {
+        margin: 0 0 1rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+      .services {
+        grid-template-columns: repeat(1, 1fr);
+      }
+      .service-card {
+        background: var(--glass);
+        border-radius: 12px;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      .service-card h4 {
+        margin: 0.5rem 0 0;
+      }
+      .cards {
+        grid-template-columns: repeat(1, 1fr);
+      }
+      /* GALLERY */
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+      .gallery img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      /* PRICING */
+      .pricing {
+        grid-template-columns: repeat(1, 1fr);
+      }
+      .price-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        padding: 1rem;
+        border-radius: 12px;
+      }
+      .price-card h4 {
+        margin: 0 0 0.5rem;
+      }
+      /* CONTACT */
+      .form-row {
+        display: grid;
+        gap: 0.75rem;
+      }
+      input,
+      textarea,
+      select {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 0.65rem;
+        border-radius: 8px;
+        color: inherit;
+        outline: none;
+        font: inherit;
+      }
+      button[type="submit"] {
+        margin-top: 0.5rem;
+      }
+      /* FOOTER */
+      footer {
+        padding: 2rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+      }
+      .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+      }
+      /* LIGHTBOX */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.78);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 80;
+      }
+      .lightbox img {
+        max-width: 92%;
+        max-height: 88%;
+        border-radius: 10px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      .close-light {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        color: #fff;
+        padding: 0.5rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      /* RESPONSIVE */
+      @media (min-width: 720px) {
+        .nav-links {
+          display: flex;
+        }
+        .hamburger {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr 460px;
+        }
+        .services {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .gallery {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .pricing {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 1000px) {
+        .container {
+          padding: 2rem;
+        }
+        .hero-left h2 {
+          font-size: 2.3rem;
+        }
+        .hero-left p {
+          max-width: 46ch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-row" role="banner">
+        <a class="brand" href="#">
+          <img src="images/Logo.svg" alt="RPC — Rana Photo City logo" />
+          <div>
+            <h1>
+              RPC
+              <small
+                style="
+                  display: block;
+                  font-weight: 500;
+                  font-size: 0.9rem;
+                  color: var(--muted);
+                "
+                >Rana Photo City</small
+              >
+            </h1>
+            <div class="slogan">Print It Right, Copy it Bright</div>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <div class="nav-links" id="navLinks">
+            <a class="link" href="#services">Services</a>
+            <a class="link" href="#gallery">Gallery</a>
+          </div>
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="introTitle">
+          <div
+            class="hero-left hero-card"
+            role="region"
+            aria-labelledby="introTitle"
+          >
+            <div>
+              <h2 id="introTitle">
+                Rana Photo City — Reliable prints, beautiful photos
+              </h2>
+              <p>
+                Professional printing, quick copying, photo services, lamination available. High quality, low price — print
+                it right, copy it bright.
+              </p>
+              <div class="cta-row">
+                <button
+                  class="btn"
+                  onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+                >
+                  Get a Quote
+                </button>
+                <button class="secondary" onclick="openSection('pricing')">
+                  See Pricing
+                </button>
+              </div>
+              <div
+                style="margin-top: 1rem; color: var(--muted); font-size: 0.9rem"
+              >
+                Open: Mon–Sat 9:00 — 18:00 • Phone: +92 300 0000000
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mockup"
+            aria-hidden="true"
+            title="Sample prints and photos"
+          >
+            <!-- If you want a hero image, replace images/hero-sample.jpg -->
+            <div
+              style="
+                padding: 1rem;
+                background: rgba(0, 0, 0, 0.35);
+                border-radius: 10px;
+                text-align: center;
+              "
+            >
+              <strong style="display: block; font-size: 1.1rem"
+                >Quality Prints</strong
+              >
+              <div
+                style="max-width: 28ch; color: var(--muted); margin-top: 0.5rem"
+              >
+                A quick demo mock of our color-accurate prints — drop your image
+                to try.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SERVICES & PRICING -->
+        <section id="services" aria-labelledby="servicesTitle">
+          <h3 id="servicesTitle">Our Services & Prices</h3>
+          <div class="service-table-wrapper" style="overflow-x: auto">
+            <table
+              style="width: 100%; border-collapse: collapse; text-align: left"
+            >
+              <thead>
+                <tr style="background: rgba(255, 255, 255, 0.05)">
+                  <th
+                    style="
+                      padding: 0.75rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                    "
+                  >
+                    Service
+                  </th>
+                  <th
+                    style="
+                      padding: 0.75rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                    "
+                  >
+                    Price (PKR)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Certificate Design
+                  </td>
+                  <td style="padding: 0.65rem">300</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Black & White Print/Copy (No Editing)
+                  </td>
+                  <td style="padding: 0.65rem">10</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Color Print
+                  </td>
+                  <td style="padding: 0.65rem">40</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    CNIC (4 Copies)
+                  </td>
+                  <td style="padding: 0.65rem">20</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    CNIC Color Copy (With Lamination)
+                  </td>
+                  <td style="padding: 0.65rem">40 | 70</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    CNIC/License PVC Copy
+                  </td>
+                  <td style="padding: 0.65rem">200 – 250</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Online Registration
+                  </td>
+                  <td style="padding: 0.65rem">100</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    CV with Picture
+                  </td>
+                  <td style="padding: 0.65rem">150</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    4x6 Photo
+                  </td>
+                  <td style="padding: 0.65rem">70</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    A4 Photo (with Editing)
+                  </td>
+                  <td style="padding: 0.65rem">250 | 300</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Two 2x2 Photos
+                  </td>
+                  <td style="padding: 0.65rem">80</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    4 Passport Size Photos
+                  </td>
+                  <td style="padding: 0.65rem">100</td>
+                </tr>
+                <tr>
+                  <td
+                    style="
+                      padding: 0.65rem;
+                      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    "
+                  >
+                    Soft Lamination
+                  </td>
+                  <td style="padding: 0.65rem">30</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.65rem">Hard Coating</td>
+                  <td style="padding: 0.65rem">40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" aria-labelledby="galleryTitle">
+          <h3 id="galleryTitle">Gallery — recent work</h3>
+          <div class="grid gallery" id="galleryGrid">
+            <!-- Put images in images/gallery1.jpg ... gallery8.jpg -->
+            <img
+              src="images/gallery1.jpg"
+              alt="Gallery image 1"
+              data-full="images/gallery1.jpg"
+            />
+            <img
+              src="images/gallery2.jpg"
+              alt="Gallery image 2"
+              data-full="images/gallery2.jpg"
+            />
+            <img
+              src="images/gallery3.jpg"
+              alt="Gallery image 3"
+              data-full="images/gallery3.jpg"
+            />
+            <img
+              src="images/gallery4.jpg"
+              alt="Gallery image 4"
+              data-full="images/gallery4.jpg"
+            />
+            <img
+              src="images/gallery5.jpg"
+              alt="Gallery image 5"
+              data-full="images/gallery5.jpg"
+            />
+            <img
+              src="images/gallery6.jpg"
+              alt="Gallery image 6"
+              data-full="images/gallery6.jpg"
+            />
+            <img
+              src="images/gallery7.jpg"
+              alt="Gallery image 7"
+              data-full="images/gallery7.jpg"
+            />
+            <img
+              src="images/gallery8.jpg"
+              alt="Gallery image 8"
+              data-full="images/gallery8.jpg"
+            />
+          </div>
+
+        <!-- FOOTER -->
+        <footer>
+          <div class="container footer-grid">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.6rem">
+                <img
+                  src="images/Logo.svg"
+                  alt=""
+                  style="width: 36px; height: 36px"
+                />
+                <div>
+                  <div style="font-weight: 700">RPC — Rana Photo City</div>
+                  <div style="color: var(--muted)">
+                    Print It Right, Copy it Bright
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 1rem; color: var(--muted)">
+                © <span id="year"></span> RPC. All rights reserved.
+              </div>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 0.45rem;
+                color: var(--muted);
+              "
+            >
+              <div><strong>Contact</strong></div>
+              <div>Phone: +92 333 3734382</div>
+              <div>Email: jajjiproishere@gmail.com</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="close-light" id="closeLight" aria-label="Close">✕</div>
+      <img src="" alt="Expanded image" id="lightboxImg" />
+    </div>
+
+    <script>
+      // Small helpers: menu, lightbox, form
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        const nav = document.getElementById("navLinks");
+        nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+      });
+      document.getElementById("bookBtn").addEventListener("click", () => {
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+        document.getElementById("name").focus();
+      });
+
+      // Gallery lightbox
+      const gallery = document.getElementById("galleryGrid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const closeLight = document.getElementById("closeLight");
+
+      gallery.addEventListener("click", (e) => {
+        const img = e.target.closest("img");
+        if (!img) return;
+        const src = img.dataset.full || img.src;
+        lightboxImg.src = src;
+        lightbox.style.display = "flex";
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+      closeLight.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.src = "";
+      });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLight.click();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLight.click();
+      });
+
+      // Contact form (simulate submit)
+      const form = document.getElementById("contactForm");
+      const formMsg = document.getElementById("formMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // Basic validation
+        const name = form.name.value.trim();
+        const phone = form.phone.value.trim();
+        if (!name || !phone) {
+          formMsg.textContent = "Please provide your name and phone number.";
+          return;
+        }
+        // Normally you'd POST to server here. For demo, show success.
+        formMsg.style.color = "#9ae6b4";
+        formMsg.textContent = "Request sent! We will contact you shortly.";
+        form.reset();
+        setTimeout(() => {
+          formMsg.style.color = "var(--muted)";
+          formMsg.textContent = "";
+        }, 4500);
+      });
+
+      // Order quick-start from pricing
+      function startOrder(item, price) {
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+        document.getElementById("service").value = item.includes("4x6")
+          ? "photo"
+          : item.includes("Passport")
+          ? "studio"
+          : "print";
+        // prefill notes
+        document.getElementById(
+          "notes"
+        ).value = `Order: ${item} — price: PKR ${price}`;
+        document.getElementById("name").focus();
+      }
+
+      // nice small details
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Utility for nav secondary button
+      function openSection(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
